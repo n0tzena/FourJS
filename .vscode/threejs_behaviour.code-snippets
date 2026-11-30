@@ -1,0 +1,25 @@
+{
+    "Three.js Behaviour": {
+        "prefix": "behaviour",
+        "body": [
+            "import { Behaviour } from '../behaviour.js';",
+            "",
+            "export default class ${1:${TM_FILENAME_BASE}} extends Behaviour {",
+            "\tconstructor(object) {",
+            "\t\tsuper(object);",
+            "",
+            "\t\t$2",
+            "\t}",
+            "",
+            "\tstart() {",
+            "\t\t$3",
+            "\t}",
+            "",
+            "\tupdate(deltaTime) {",
+            "\t\t$0",
+            "\t}",
+            "}"
+        ],
+        "description": "Create a Three.js Behaviour"
+    }
+}
