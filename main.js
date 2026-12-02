@@ -3,6 +3,7 @@ import { BehaviourManager } from './behaviour.js';
 import Input from './input.js';
 
 import Cubo from './behaviours/cube.js';
+import Bounce from './behaviours/bounce.js';
 import cameraControl from './behaviours/cameraControl.js';
 
 const renderer = new THREE.WebGLRenderer();
@@ -25,8 +26,18 @@ const cube = new THREE.Mesh( geometry, material );
 scene.add( cube );
 
 const behaviourManager = new BehaviourManager()
-behaviourManager.add(new Cubo(cube))
+const cubo = new Cubo(cube)
+const bounce = new Bounce(cube)
+bounce.enabled = false
+
+behaviourManager.add(cubo)
+behaviourManager.add(bounce)
 behaviourManager.add(new cameraControl(camera))
+
+document.getElementById('toggle').addEventListener('click', () => {
+    cubo.enabled = !cubo.enabled
+    bounce.enabled = !bounce.enabled
+})
 
 let previousTime = 0
 
