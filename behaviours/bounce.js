@@ -1,4 +1,4 @@
-import { Behaviour } from "../behaviour.js"
+import { Behaviour } from "../engine/behaviour.js"
 
 export default class Bounce extends Behaviour {
     constructor(object) {
@@ -10,10 +10,15 @@ export default class Bounce extends Behaviour {
     start() {
         this.groundY = this.object.position.y
         this.velocityY = 4
+
+        document.getElementById('toggle').addEventListener('click', () => {
+            cubo.enabled = !cubo.enabled
+            bounce.enabled = !bounce.enabled
+        })
     }
 
     update(deltaTime) {
-        const seconds = deltaTime / 1000
+        const seconds = deltaTime
 
         this.velocityY -= this.gravity * seconds
         this.object.position.y += this.velocityY * seconds
@@ -27,4 +32,5 @@ export default class Bounce extends Behaviour {
             }
         }
     }
+    
 }

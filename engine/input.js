@@ -12,6 +12,7 @@ export default class Input {
             }
 
             Input.keys.add(event.code);
+            console.log(event.code);
         });
 
         window.addEventListener('keyup', (event) => {
