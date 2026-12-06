@@ -1,4 +1,4 @@
-import { Behaviour } from "../behaviour.js"
+import { Behaviour } from "../engine/behaviour.js"
 
 export default class Cubo extends Behaviour {
     constructor(object)
@@ -8,7 +8,7 @@ export default class Cubo extends Behaviour {
     }
     update(deltaTime)
     {
-        this.object.rotation.x += deltaTime / 1000;
-        this.object.rotation.y += deltaTime / 2000;
+        this.object.rotation.x += deltaTime;
+        this.object.rotation.y += deltaTime / 2;
     }
 }
