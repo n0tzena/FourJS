@@ -12,14 +12,11 @@ import spin from './behaviours/spin.js';
 
 Input.initialize();
 FourJS.init();
-const gltfLoader = new GLTFLoader();
 
 try {
     FourJS.renderer.setSize( window.innerWidth, window.innerHeight );
     FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
     document.body.appendChild( FourJS.renderer.domElement );
-
-    FourJS.camera.position.z = 5;
 
     const url = "/galaxy_slayer_zed.glb";
     let mixer;
@@ -35,7 +32,6 @@ try {
         action.play();
         FourJS.mixerManager.add(mixer);
     }
-
     root.position.y = -0.8;
     FourJS.behaviourManager.add(new spin(root));
     FourJS.behaviourManager.add(new cameraControl(FourJS.camera))
@@ -50,6 +46,6 @@ try {
     //FourJS.behaviourManager.add(new Bounce(cube))
     */
 } catch(e) {
-    document.getElementById("error").textContent = `L${e.lineNumber}\n${e}`;
+    document.getElementById("error").textContent = `${e.fileName}\n:${e.lineNumber}\n${e}`;
 }
 
