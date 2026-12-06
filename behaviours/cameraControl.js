@@ -33,12 +33,6 @@ export default class cameraControl extends Behaviour {
 
         const mouse = Input.getMouseDelta();
 
-        console.log({
-            shift: Input.getKey("ShiftLeft"),
-            mouseX: mouse.x,
-            mouseY: mouse.y
-        });
-
         this.object.rotateX(-mouse.y / 1000);
         this.object.rotateY(-mouse.x / 1000);
 

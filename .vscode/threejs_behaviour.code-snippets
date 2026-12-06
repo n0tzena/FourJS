@@ -2,7 +2,7 @@
     "Three.js Behaviour": {
         "prefix": "behaviour",
         "body": [
-            "import { Behaviour } from '../behaviour.js';",
+            "import { Behaviour } from '../engine/behaviour.js';",
             "",
             "export default class ${1:${TM_FILENAME_BASE}} extends Behaviour {",
             "\tconstructor(object) {",
