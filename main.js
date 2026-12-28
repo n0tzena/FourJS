@@ -18,12 +18,13 @@ Input.init(FourJS.renderer);
 try {
     FourJS.renderer.setSize( window.innerWidth, window.innerHeight );
     FourJS.composer.setSize( window.innerWidth, window.innerHeight );
-    // FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
+    //FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
     document.body.appendChild( FourJS.renderer.domElement );
 
-    const card = await Cards.InstantiateCard()
+    var deck = await Cards.ImportDeck("/deck.json");
+    await Cards.ShuffleDeck(deck);
+    await Cards.InstantiateDeck(deck);
 
-    FourJS.scene.add(card);
     //FourJS.behaviourManager.add(new spin(card));
     FourJS.behaviourManager.add(new cameraControl(FourJS.camera));
     FourJS.behaviourManager.add(new cameraRaycast(FourJS.camera));

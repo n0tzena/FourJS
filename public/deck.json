@@ -1,0 +1,523 @@
+{
+  "object": "deck",
+  "id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+  "name": "Red Deck Wins",
+  "format": "legacy",
+  "layout": "constructed",
+  "uri": "https://api.scryfall.com/decks/8c89500d-a0a8-4baf-b20c-c341319b8e06",
+  "scryfall_uri": "https://scryfall.com/@zena/decks/8c89500d-a0a8-4baf-b20c-c341319b8e06",
+  "description": null,
+  "trashed": false,
+  "in_compliance": true,
+  "sections": {
+    "primary": [
+      "mainboard"
+    ],
+    "secondary": [
+      "sideboard",
+      "maybeboard"
+    ]
+  },
+  "entries": {
+    "mainboard": [
+      {
+        "object": "deck_entry",
+        "id": "92d8ffee-5ef0-465f-aa5f-544c08cad0d5",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 169.19,
+        "count": 4,
+        "raw_text": "4 Cavalcade of Calamity",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "8a81e889-490b-4aeb-8e84-ea9a390bb8fe",
+          "oracle_id": "e29be33c-e5b0-428d-a057-b1cd61127557",
+          "name": "Cavalcade of Calamity",
+          "scryfall_uri": "https://scryfall.com/card/rna/95/cavalcade-of-calamity",
+          "mana_cost": "{1}{R}",
+          "type_line": "Enchantment",
+          "collector_number": "95",
+          "set": "rna",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/8/a/8a81e889-490b-4aeb-8e84-ea9a390bb8fe.webp?1783933685"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "fd8154e6-487f-43da-8fe8-1ed49dd6b15d",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 172.19,
+        "count": 4,
+        "raw_text": "4 Kiln Fiend",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "6c957c94-3d2d-4b98-8990-cd8909462081",
+          "oracle_id": "eac8c196-8477-4b79-9875-21afa1e61708",
+          "name": "Kiln Fiend",
+          "scryfall_uri": "https://scryfall.com/card/jmp/338/kiln-fiend",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Elemental Beast",
+          "collector_number": "338",
+          "set": "jmp",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/6/c/6c957c94-3d2d-4b98-8990-cd8909462081.webp?1783930386"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "6f549a56-e040-4b77-bb41-cc8d7edfbd96",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 175.19,
+        "count": 2,
+        "raw_text": "2 Chandra's Pyreling",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "e7744fcf-2336-489d-bc05-f3fce78713a9",
+          "oracle_id": "5291deb9-0b89-42c2-bde6-26f88931c3f4",
+          "name": "Chandra's Pyreling",
+          "scryfall_uri": "https://scryfall.com/card/m21/138/chandras-pyreling",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Elemental Lizard",
+          "collector_number": "138",
+          "set": "m21",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/e/7/e7744fcf-2336-489d-bc05-f3fce78713a9.webp?1783930694"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "00f3c6e0-f34d-4048-9481-542d1a737f2e",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 178.19,
+        "count": 4,
+        "raw_text": "4 Goblin Arsonist",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "52e9dd3f-39c8-499f-a025-4e0e9d19ca0b",
+          "oracle_id": "c1177f22-a1cf-4da3-a68d-ff954e878403",
+          "name": "Goblin Arsonist",
+          "scryfall_uri": "https://scryfall.com/card/m21/147/pt/pir%C3%B4mano-goblin-(goblin-arsonist)",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Goblin Shaman",
+          "collector_number": "147",
+          "set": "m21",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/5/2/52e9dd3f-39c8-499f-a025-4e0e9d19ca0b.webp?1782905105"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "239bb2d3-9c75-448e-a9b8-4ec6fc412419",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 181.19,
+        "count": 4,
+        "raw_text": "4 Incinerate",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "f23dff46-e040-4cba-890a-97c2899701f2",
+          "oracle_id": "d8fd7a34-8418-4e98-b79b-119c4348c667",
+          "name": "Incinerate",
+          "scryfall_uri": "https://scryfall.com/card/jvc/51/incinerate",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "collector_number": "51",
+          "set": "jvc",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/f/2/f23dff46-e040-4cba-890a-97c2899701f2.webp?1783938736"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "1a09fc30-307d-4e4f-ade4-daf4f89fbfd5",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 184.19,
+        "count": 4,
+        "raw_text": "4 Lightning Strike",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "5787b0e0-9469-4a6d-8b81-c992628e28c0",
+          "oracle_id": "f34b9bc4-7bfe-47fd-ba23-4eeeb46026eb",
+          "name": "Lightning Strike",
+          "scryfall_uri": "https://scryfall.com/card/tla/146/lightning-strike",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "collector_number": "146",
+          "set": "tla",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/5/7/5787b0e0-9469-4a6d-8b81-c992628e28c0.webp?1783904954"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "426e2d55-553a-4abd-ba18-8e2facb91c47",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 187.19,
+        "count": 4,
+        "raw_text": "4 Rift Bolt",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "4ccd0ada-92b2-48f3-b5ae-96346fc138b6",
+          "oracle_id": "2b8afa9f-4236-4c02-a8d5-3c145caecfd6",
+          "name": "Rift Bolt",
+          "scryfall_uri": "https://scryfall.com/card/2x2/122/rift-bolt",
+          "mana_cost": "{2}{R}",
+          "type_line": "Sorcery",
+          "collector_number": "122",
+          "set": "2x2",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/4/c/4ccd0ada-92b2-48f3-b5ae-96346fc138b6.webp?1783921883"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "e42c704a-039a-4a90-8a35-cd10706de7a2",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 190.19,
+        "count": 4,
+        "raw_text": "4 Burst Lightning",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "aec5d380-d354-4750-931a-6c91853e2edc",
+          "oracle_id": "ac2086fe-98ee-4280-9c7c-c5c2d6548a8b",
+          "name": "Burst Lightning",
+          "scryfall_uri": "https://scryfall.com/card/fdn/192/burst-lightning",
+          "mana_cost": "{R}",
+          "type_line": "Instant",
+          "collector_number": "192",
+          "set": "fdn",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/a/e/aec5d380-d354-4750-931a-6c91853e2edc.webp?1783909068"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "3a66bfb5-205e-4e2c-85a0-6d386f65d69c",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 193.19,
+        "count": 4,
+        "raw_text": "4 Ghitu Lavarunner",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "8940d76d-c09f-4d72-a037-439c70ee8d9d",
+          "oracle_id": "8e3f4987-6f31-4bc5-8bcd-6adb0440ee7c",
+          "name": "Ghitu Lavarunner",
+          "scryfall_uri": "https://scryfall.com/card/fdn/623/ghitu-lavarunner",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Human Wizard",
+          "collector_number": "623",
+          "set": "fdn",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/8/9/8940d76d-c09f-4d72-a037-439c70ee8d9d.webp?1783908923"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "83232bac-0bc3-4842-996a-b80dc0d19402",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 196.19,
+        "count": 1,
+        "raw_text": "1 Forgotten Cave",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "62b0b5f8-6b51-4fa5-85ae-290475525a9d",
+          "oracle_id": "394c6de5-7957-4a0b-a6b9-ee0c707cd022",
+          "name": "Forgotten Cave",
+          "scryfall_uri": "https://scryfall.com/card/c21/289/forgotten-cave",
+          "mana_cost": "",
+          "type_line": "Land",
+          "collector_number": "289",
+          "set": "c21",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/6/2/62b0b5f8-6b51-4fa5-85ae-290475525a9d.webp?1783927493"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "7b95de9f-876b-4c37-ae21-f5b8ae3ed842",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 199.19,
+        "count": 2,
+        "raw_text": "2 Skewer the Critics",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "43ca8f80-e9ed-483f-a8a7-ad6149811df9",
+          "oracle_id": "c43b616e-ef87-4c12-810b-a1a3260168fa",
+          "name": "Skewer the Critics",
+          "scryfall_uri": "https://scryfall.com/card/rvr/124/skewer-the-critics",
+          "mana_cost": "{2}{R}",
+          "type_line": "Sorcery",
+          "collector_number": "124",
+          "set": "rvr",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/4/3/43ca8f80-e9ed-483f-a8a7-ad6149811df9.webp?1783913309"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "b27d4e6b-5b32-49bb-92ad-91e1c67fd3bd",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 202.19,
+        "count": 2,
+        "raw_text": "2 Viashino Pyromancer",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "9f52ada2-cabc-46a3-99df-271833a86909",
+          "oracle_id": "5e78e6e0-60f0-4c3c-b8dd-bd673f5152b8",
+          "name": "Viashino Pyromancer",
+          "scryfall_uri": "https://scryfall.com/card/fdn/634/viashino-pyromancer",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Lizard Wizard",
+          "collector_number": "634",
+          "set": "fdn",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "80cf9439-4b24-4362-aba6-acffa5a7fbe9",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 205.19,
+        "count": 4,
+        "raw_text": "4 Searing Spear",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "44c5f884-d071-40c2-bb2c-925dc2197ea3",
+          "oracle_id": "aafd44c1-74a9-4aa7-a4a2-67eb39a07478",
+          "name": "Searing Spear",
+          "scryfall_uri": "https://scryfall.com/card/e01/56/searing-spear",
+          "mana_cost": "{1}{R}",
+          "type_line": "Instant",
+          "collector_number": "56",
+          "set": "e01",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/4/4/44c5f884-d071-40c2-bb2c-925dc2197ea3.webp?1783936148"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "5ae9866a-fc96-4cc5-9689-f38783f97aff",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "mainboard",
+        "cardinality": 208.19,
+        "count": 17,
+        "raw_text": "17 Mountain",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "295b92bc-d66f-45d8-9bbe-5f5f13e39fd4",
+          "oracle_id": "a3fb7228-e76b-4e96-a40e-20b5fed75685",
+          "name": "Mountain",
+          "scryfall_uri": "https://scryfall.com/card/ecl/272/mountain",
+          "mana_cost": "",
+          "type_line": "Basic Land — Mountain",
+          "collector_number": "272",
+          "set": "ecl",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/2/9/295b92bc-d66f-45d8-9bbe-5f5f13e39fd4.webp?1783904393"
+          }
+        }
+      }
+    ],
+    "sideboard": [
+      {
+        "object": "deck_entry",
+        "id": "7ab71998-f4f8-49dd-81fb-537cf3a4cd78",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "sideboard",
+        "cardinality": 255.77,
+        "count": 2,
+        "raw_text": "2 Grim Lavamancer",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "1ab6ffe8-e1ad-4db9-98f7-d6038f271866",
+          "oracle_id": "37445e06-88a1-4e2e-a432-383736c9b977",
+          "name": "Grim Lavamancer",
+          "scryfall_uri": "https://scryfall.com/card/dmr/126/grim-lavamancer",
+          "mana_cost": "{R}",
+          "type_line": "Creature — Human Wizard",
+          "collector_number": "126",
+          "set": "dmr",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/1/a/1ab6ffe8-e1ad-4db9-98f7-d6038f271866.webp?1783918459"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "c2c0d83b-0135-4c2a-a313-ca9dbf07773b",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "sideboard",
+        "cardinality": 258.77,
+        "count": 2,
+        "raw_text": "2 Viashino Pyromancer",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "9f52ada2-cabc-46a3-99df-271833a86909",
+          "oracle_id": "5e78e6e0-60f0-4c3c-b8dd-bd673f5152b8",
+          "name": "Viashino Pyromancer",
+          "scryfall_uri": "https://scryfall.com/card/fdn/634/viashino-pyromancer",
+          "mana_cost": "{1}{R}",
+          "type_line": "Creature — Lizard Wizard",
+          "collector_number": "634",
+          "set": "fdn",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/9/f/9f52ada2-cabc-46a3-99df-271833a86909.webp?1783908920"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "022c9d40-b231-4ac2-acb1-f3a2828016ac",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "sideboard",
+        "cardinality": 261.77,
+        "count": 4,
+        "raw_text": "4 Wizard's Lightning",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "59bf371a-164c-4db8-9207-197c2e7c3c10",
+          "oracle_id": "2bd81743-84c8-43ec-86f5-68230036827b",
+          "name": "Wizard's Lightning",
+          "scryfall_uri": "https://scryfall.com/card/dom/152/wizards-lightning",
+          "mana_cost": "{2}{R}",
+          "type_line": "Instant",
+          "collector_number": "152",
+          "set": "dom",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/5/9/59bf371a-164c-4db8-9207-197c2e7c3c10.webp?1783934984"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "7acaf4c4-7f48-4585-ad17-1b6d0244e71c",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "sideboard",
+        "cardinality": 264.77,
+        "count": 4,
+        "raw_text": "4 Shock",
+        "found": true,
+        "printing_specified": false,
+        "finish": null,
+        "card_digest": {
+          "object": "card_digest",
+          "id": "760b41a1-c087-4b11-b8a0-fb01d8a4c0c6",
+          "oracle_id": "a9d288b8-cdc1-4e55-a0c9-d6edfc95e65d",
+          "name": "Shock",
+          "scryfall_uri": "https://scryfall.com/card/spm/88/shock",
+          "mana_cost": "{R}",
+          "type_line": "Instant",
+          "collector_number": "88",
+          "set": "spm",
+          "image_uris": {
+            "front": "https://cards.scryfall.io/display/front/7/6/760b41a1-c087-4b11-b8a0-fb01d8a4c0c6.webp?1783905334"
+          }
+        }
+      },
+      {
+        "object": "deck_entry",
+        "id": "b944fc43-aa3d-488b-a0e8-6b1cc0dc61d9",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "sideboard",
+        "cardinality": 267.77,
+        "count": 1,
+        "raw_text": "",
+        "found": false,
+        "printing_specified": false,
+        "finish": false,
+        "card_digest": null
+      }
+    ],
+    "maybeboard": [
+      {
+        "object": "deck_entry",
+        "id": "6e793af1-d843-451d-9e2f-b20a2d58ec18",
+        "deck_id": "8c89500d-a0a8-4baf-b20c-c341319b8e06",
+        "section": "maybeboard",
+        "cardinality": 432.15,
+        "count": 1,
+        "raw_text": "",
+        "found": false,
+        "printing_specified": false,
+        "finish": false,
+        "card_digest": null
+      }
+    ]
+  }
+}

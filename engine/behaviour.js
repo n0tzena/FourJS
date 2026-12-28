@@ -24,9 +24,9 @@ export class BehaviourManager {
     }
 
     get(object, BehaviourClass) {
-        return this.behaviours.find(b => {
+        return this.behaviours.find(b => 
             b.object === object && b instanceof BehaviourClass
-        })
+        )
     }
 
     update(deltaTime) {

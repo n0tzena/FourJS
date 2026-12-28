@@ -11,6 +11,10 @@ export default class cameraRaycast extends Behaviour {
         super(object);
 
         this.raycaster = new THREE.Raycaster();
+        this.plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0)
+        this.dragging = null;
+        this.offset = new THREE.Vector3();
+        this.mouseWorldPosition = new THREE.Vector3();
     }
 
     start() {
@@ -30,10 +34,33 @@ export default class cameraRaycast extends Behaviour {
             {
                 FourJS.outlinePass.selectedObjects = [card];       
                 
-                if(Input.getKeyDown("KeyE")) FourJS.behaviourManager.get(card, Card).flip();
+                if(Input.getKeyDown("KeyE")) FourJS.behaviourManager.get(card, Card)?.flip();
+                if(Input.getMouseButtonDown(0))
+                {
+                    this.dragging = card;
+                    this.offset.subVectors(card.position, intersects[0].point);
+                }
             }
         } else {
             FourJS.outlinePass.selectedObjects = [];
         }
+
+        if(Input.getMouseButtonUp(0))
+        {
+            this.dragging = null;
+        }
+
+        if (this.dragging) {
+        const point = this.raycaster.ray.intersectPlane(
+            this.plane,
+            this.mouseWorldPosition
+        );
+
+        if (point) {
+            this.dragging.position.copy(
+                this.mouseWorldPosition.add(this.offset)
+            );
+        }
+    }
     }
 }

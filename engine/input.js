@@ -5,8 +5,13 @@ export default class Input {
     static keysDown = new Set();
     static keysUp = new Set();
 
+    static mouseButtons = new Set();
+    static mouseButtonsDown = new Set();
+    static mouseButtonsUp = new Set();
+
     static pointer = new THREE.Vector2();
     static mouseDelta = { x: 0, y: 0 }
+    static mouseScroll = 0;
 
     static init(renderer) {
         window.addEventListener('keydown', (event) => {
@@ -36,7 +41,25 @@ export default class Input {
             }
         })
 
+        window.addEventListener('wheel', (event) => {
+            Input.mouseScroll += event.deltaY;
+        });
+
         renderer.domElement.addEventListener('pointermove', this.onPointerMove)
+
+        renderer.domElement.addEventListener('pointerdown', (event) => {
+            if (!Input.mouseButtons.has(event.button)) 
+            {
+                Input.mouseButtonsDown.add(event.button);
+            }
+
+            Input.mouseButtons.add(event.button);
+        });
+
+        window.addEventListener('pointerup', (event) => {
+            Input.mouseButtons.delete(event.button);
+            Input.mouseButtonsUp.add(event.button);
+        });
     }
 
     static getKey(key) {
@@ -51,11 +74,28 @@ export default class Input {
         return Input.keysUp.has(key);
     }
 
+    static getMouseButton(button) {
+        return Input.mouseButtons.has(button);
+    }
+
+    static getMouseButtonDown(button) {
+        return Input.mouseButtonsDown.has(button);
+    }
+
+    static getMouseButtonUp(button) {
+        return Input.mouseButtonsUp.has(button);
+    }
+
     static getMouseDelta() {
         return {
             x: Input.mouseDelta.x,
             y: Input.mouseDelta.y
         }
+    }
+
+    static getMouseScroll()
+    {
+        return Input.mouseScroll;
     }
 
     static lockMouse() {
@@ -82,7 +122,12 @@ export default class Input {
         Input.keysDown.clear();
         Input.keysUp.clear();
 
+        Input.mouseButtonsDown.clear();
+        Input.mouseButtonsUp.clear();
+
         Input.mouseDelta.x = 0;
         Input.mouseDelta.y = 0;
+
+        Input.mouseScroll = 0;
     }
 }
