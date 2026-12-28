@@ -5,23 +5,44 @@ export default class Card extends Behaviour {
     constructor(object) {
         super(object);
 
-        this.targetRotation = new THREE.Quaternion();
         this.flipSpeed = 10;
         this.flipped = false;
+        this.tapped = false;
+
+        this.newCard = true;
     }
 
     start() {
-        this.targetRotation.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(90))
+
+    }
+
+    tap() {
+        this.tapped = !this.tapped;
     }
 
     flip() {
-        if(!this.flipped)
-            this.targetRotation.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(270))
-        else this.targetRotation.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(90))
+        this.newCard = false;
         this.flipped = !this.flipped;
     }
 
     update(deltaTime) {
-        this.object.quaternion.rotateTowards(this.targetRotation, this.flipSpeed * deltaTime);
+        const flipRotation = new THREE.Quaternion()
+            .setFromAxisAngle(
+                new THREE.Vector3(0, 1, 0),
+                THREE.MathUtils.degToRad(this.flipped ? 270 : 90)
+            );
+
+        const tapRotation = new THREE.Quaternion()
+            .setFromAxisAngle(
+                new THREE.Vector3(1, 0, 0),
+                THREE.MathUtils.degToRad(this.tapped ? -45 : 0)
+            );
+
+        const rotation = flipRotation.multiply(tapRotation);
+
+        this.object.quaternion.rotateTowards(
+            rotation,
+            this.flipSpeed * deltaTime
+        );
     }
 }

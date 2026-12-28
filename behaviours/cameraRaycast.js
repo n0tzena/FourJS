@@ -35,8 +35,13 @@ export default class cameraRaycast extends Behaviour {
                 FourJS.outlinePass.selectedObjects = [card];       
                 
                 if(Input.getKeyDown("KeyE")) FourJS.behaviourManager.get(card, Card)?.flip();
+                if(Input.getKeyDown("KeyR")) FourJS.behaviourManager.get(card, Card)?.tap();
                 if(Input.getMouseButtonDown(0))
                 {
+                    if(FourJS.behaviourManager.get(card, Card)?.newCard)
+                    {
+                        FourJS.behaviourManager.get(card, Card)?.flip();
+                    }
                     this.dragging = card;
                     this.offset.subVectors(card.position, intersects[0].point);
                 }
