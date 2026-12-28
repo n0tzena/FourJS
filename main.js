@@ -9,15 +9,26 @@ import Cubo from './behaviours/cube.js';
 import Bounce from './behaviours/bounce.js';
 import cameraControl from './behaviours/cameraControl.js';
 import spin from './behaviours/spin.js';
+import cameraRaycast from './behaviours/cameraRaycast.js';
+import Cards from './engine/cards.js';
 
-Input.initialize();
 FourJS.init();
+Input.init(FourJS.renderer);
 
 try {
     FourJS.renderer.setSize( window.innerWidth, window.innerHeight );
-    FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
+    FourJS.composer.setSize( window.innerWidth, window.innerHeight );
+    // FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
     document.body.appendChild( FourJS.renderer.domElement );
 
+    const card = await Cards.InstantiateCard()
+
+    FourJS.scene.add(card);
+    //FourJS.behaviourManager.add(new spin(card));
+    FourJS.behaviourManager.add(new cameraControl(FourJS.camera));
+    FourJS.behaviourManager.add(new cameraRaycast(FourJS.camera));
+
+    /* modelo do zed pra testar
     const url = "/galaxy_slayer_zed.glb";
     let mixer;
     var root;
@@ -34,7 +45,7 @@ try {
     }
     root.position.y = -0.8;
     FourJS.behaviourManager.add(new spin(root));
-    FourJS.behaviourManager.add(new cameraControl(FourJS.camera))
+    */
 
     /*
     const geometry = new THREE.BoxGeometry( 1, 1, 1 );

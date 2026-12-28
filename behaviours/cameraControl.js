@@ -6,10 +6,11 @@ export default class cameraControl extends Behaviour {
         super(object);
 
         this.object.rotation.order = "YXZ";
-        this.object.position.z = 3;
+        this.object.position.z = 7;
         this.speed = 2
         this.cameraPosText = document.getElementById("cameraPos");
         this.cameraRotText = document.getElementById("cameraRot");
+        this.raycastText = document.getElementById("raycast")
     }
 
     start() {
@@ -37,5 +38,6 @@ export default class cameraControl extends Behaviour {
 
         this.cameraPosText.textContent = `POS X: ${this.object.position.x.toFixed(2)} Y:${this.object.position.y.toFixed(2)} Z:${this.object.position.z.toFixed(2)}`;
         this.cameraRotText.textContent = `ROT X: ${this.object.rotation.x.toFixed(2)} Y:${this.object.rotation.y.toFixed(2)} Z:${this.object.rotation.z.toFixed(2)}`;
+        this.raycastText.textContent = `RAYCAST X: ${Input.pointer.x} RAYCAST Y: ${Input.pointer.y}`
     }
 }

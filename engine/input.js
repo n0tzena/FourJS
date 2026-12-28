@@ -1,11 +1,14 @@
+import * as THREE from 'three';
+
 export default class Input {
     static keys = new Set();
     static keysDown = new Set();
     static keysUp = new Set();
 
+    static pointer = new THREE.Vector2();
     static mouseDelta = { x: 0, y: 0 }
 
-    static initialize() {
+    static init(renderer) {
         window.addEventListener('keydown', (event) => {
             if (!Input.keys.has(event.code)) {
                 Input.keysDown.add(event.code);
@@ -32,6 +35,8 @@ export default class Input {
                 Input.mouseDelta.y += event.movementY; 
             }
         })
+
+        renderer.domElement.addEventListener('pointermove', this.onPointerMove)
     }
 
     static getKey(key) {
@@ -60,6 +65,17 @@ export default class Input {
     static unlockMouse()
     {
         document.exitPointerLock()
+    }
+
+    static onPointerMove(event)
+    {
+        const rendererRect = event.currentTarget.getBoundingClientRect();
+
+        Input.pointer.x =
+            ((event.clientX - rendererRect.left) / rendererRect.width) * 2 - 1;
+
+        Input.pointer.y =
+            -((event.clientY - rendererRect.top) / rendererRect.height) * 2 + 1;
     }
 
     static update() {

@@ -23,6 +23,12 @@ export class BehaviourManager {
         this.behaviours.push(behaviour)
     }
 
+    get(object, BehaviourClass) {
+        return this.behaviours.find(b => {
+            b.object === object && b instanceof BehaviourClass
+        })
+    }
+
     update(deltaTime) {
         for(var behaviour of this.behaviours) {
             if(!behaviour.enabled) continue
