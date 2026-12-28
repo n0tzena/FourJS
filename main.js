@@ -22,14 +22,20 @@ try {
     //FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
     document.body.appendChild( FourJS.renderer.domElement );
 
+
     socket.on("connect", () => {
         console.log("Conectado ao servidor.");
-    })
-    
-    await Cards.ImportDeck("/deck.json")
-    socket.on("cards:created", async (deck) => {
-        await Cards.InstantiateDeck(deck);
-    })
+    });
+
+    socket.on("cards:created", Cards.SyncCards);
+    socket.on("game:state", Cards.SyncCards);
+
+    socket.on("deck:error", (message) => {
+        console.error(message);
+    });
+
+    await Cards.ImportDeck("/deck.json");
+
 
     //var deck = ;
     //await Cards.ShuffleDeck(deck);

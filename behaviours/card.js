@@ -46,19 +46,21 @@ export default class Card extends Behaviour {
     }
 }
 export class CardState {
-    constructor(options = {}) 
-    {
-        this.id = options.id ?? crypto.randomUUID();
-        this.ownerId = options.ownerId ?? null;
-        this.definitionId = options.definitionId ?? null;
+    constructor(options = {}) {
+        this.id = options.id;
+        this.ownerId = options.ownerId;
+        this.controllerId = options.controllerId;
+        this.definitionId = options.definitionId;
 
-        this.tapped = false;
-        this.flipped = false;
+        this.zone = options.zone ?? "library";
 
-        this.position = {
+        this.tapped = options.tapped ?? false;
+        this.flipped = options.flipped ?? false;
+
+        this.position = options.position ?? {
             x: 0,
             y: 0,
             z: 0
-        }
+        };
     }
 }

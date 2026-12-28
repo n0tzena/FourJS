@@ -17,20 +17,18 @@ const io = new Server(httpServer, {
     }
 });
 
-// Estado temporário da partida.
-// A chave é o ID da carta.
-const cards = new Map();
+const players = new Map();
 
-function createDeck(entries, ownerId) {
+function createDeck(deckData, ownerId) {
+    const entries = deckData.entries.mainboard;
     const deck = [];
 
     for (const entry of entries) {
         for (let i = 0; i < entry.count; i++) {
-            const card = {
+            deck.push({
                 id: randomUUID(),
-
-                definitionId: entry.definitionId,
-                imageUrl: entry.imageUrl,
+                definitionId: entry.card_digest.id,
+                imageUrl: entry.card_digest.image_uris.front,
 
                 ownerId: ownerId,
                 controllerId: ownerId,
@@ -44,20 +42,17 @@ function createDeck(entries, ownerId) {
                     y: 0,
                     z: 0
                 }
-            };
-
-            deck.push(card);
+            });
         }
     }
 
-    // Embaralhamento feito pelo servidor.
+    // Embaralha o deck.
     for (let i = deck.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-
         [deck[i], deck[j]] = [deck[j], deck[i]];
     }
 
-    // Posição inicial de cada carta.
+    // Define a posição inicial das cartas.
     for (let i = 0; i < deck.length; i++) {
         deck[i].position.z = i * 0.02;
     }
@@ -68,26 +63,29 @@ function createDeck(entries, ownerId) {
 io.on("connection", (socket) => {
     console.log("Jogador conectado:", socket.id);
 
-    // Envia o estado atual para quem acabou de entrar.
-    socket.emit("game:state", Array.from(cards.values()));
+    const gameState = [];
+
+    for (const deck of players.values()) {
+        gameState.push(...deck.values());
+    }
+
+    socket.emit("game:state", gameState);
 
     socket.on("deck:create", (entries) => {
-        // Por enquanto, permitimos apenas um deck global.
-        if (cards.size > 0) {
-            socket.emit("deck:error", "O deck já foi criado.");
+        if (players.has(socket.id)) {
+            socket.emit("deck:error", "Você já importou um deck.");
             return;
         }
 
         const deck = createDeck(entries, socket.id);
 
-        for (const card of deck) {
-            cards.set(card.id, card);
-        }
+        players.set(socket.id, new Map(
+            deck.map(card => [card.id, card])
+        ));
 
-        // Todos os clientes recebem as cartas criadas.
-        io.emit("cards:created", deck);
+        socket.emit("cards:created", deck);
 
-        console.log("Deck criado:", deck.length, "cartas");
+        console.log(`Deck criado por ${socket.id}: ${deck.length} cartas`);
     });
 
     socket.on("disconnect", () => {
