@@ -1,6 +1,7 @@
 import { FourJS } from "./four";
 import * as THREE from 'three';
 import Card, { CardState } from "../behaviours/card"
+import socket from "./socket";
 
 export default class Cards {
 
@@ -10,7 +11,7 @@ export default class Cards {
     static RegisterCard(state, object)
     {
         this.cardStates.set(state.id, state)
-        this.cardObjects.set(state.id, objects)
+        this.cardObjects.set(state.id, object)
 
         object.userData.cardId = state.id;
     }
@@ -22,6 +23,8 @@ export default class Cards {
             
         const cardObject = cardGLTF.scene;
         const cardState = new CardState({id: crypto.randomUUID()})
+
+        this.RegisterCard(cardState, cardObject);
         
         cardObject.userData = {
             tag: "card",
@@ -70,7 +73,9 @@ export default class Cards {
     {
         const response = await fetch(url)
         const deck = await response.json();
-        var cards = [];
+
+        socket.emit("deck:create", deck);
+        /*var cards = [];
 
         for(var entry of deck.entries.mainboard)
         {
@@ -82,7 +87,7 @@ export default class Cards {
                 cards.push(card);
             }
         }
-        return cards;
+        return cards;*/
     }
     static async ShuffleDeck(cards)
     {

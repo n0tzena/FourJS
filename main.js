@@ -25,10 +25,15 @@ try {
     socket.on("connect", () => {
         console.log("Conectado ao servidor.");
     })
+    
+    await Cards.ImportDeck("/deck.json")
+    socket.on("cards:created", async (deck) => {
+        await Cards.InstantiateDeck(deck);
+    })
 
-    var deck = await Cards.ImportDeck("/deck.json");
-    await Cards.ShuffleDeck(deck);
-    await Cards.InstantiateDeck(deck);
+    //var deck = ;
+    //await Cards.ShuffleDeck(deck);
+    //await Cards.InstantiateDeck(deck);
 
     //FourJS.behaviourManager.add(new spin(card));
     FourJS.behaviourManager.add(new cameraControl(FourJS.camera));
