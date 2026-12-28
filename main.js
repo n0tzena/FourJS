@@ -3,6 +3,8 @@ import { BehaviourManager } from './engine/behaviour.js';
 import Input from './engine/input.js';
 import { FourJS } from './engine/four.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import Cards from './engine/cards.js';
+import socket from './engine/socket.js';
 
 // behaviours
 import Cubo from './behaviours/cube.js';
@@ -10,7 +12,6 @@ import Bounce from './behaviours/bounce.js';
 import cameraControl from './behaviours/cameraControl.js';
 import spin from './behaviours/spin.js';
 import cameraRaycast from './behaviours/cameraRaycast.js';
-import Cards from './engine/cards.js';
 
 FourJS.init();
 Input.init(FourJS.renderer);
@@ -20,6 +21,10 @@ try {
     FourJS.composer.setSize( window.innerWidth, window.innerHeight );
     //FourJS.renderer.domElement.addEventListener('click', () => { Input.lockMouse() });
     document.body.appendChild( FourJS.renderer.domElement );
+
+    socket.on("connect", () => {
+        console.log("Conectado ao servidor.");
+    })
 
     var deck = await Cards.ImportDeck("/deck.json");
     await Cards.ShuffleDeck(deck);

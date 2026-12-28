@@ -1,11 +1,19 @@
 import { FourJS } from "./four";
 import * as THREE from 'three';
-import Card from "../behaviours/card"
+import Card, { CardState } from "../behaviours/card"
 
 export default class Cards {
 
-    static cards = [];
-    static cardCount = 0;
+    static cardObjects = new Map();
+    static cardStates = new Map();
+
+    static RegisterCard(state, object)
+    {
+        this.cardStates.set(state.id, state)
+        this.cardObjects.set(state.id, objects)
+
+        object.userData.cardId = state.id;
+    }
 
     static async InstantiateCard()
     {
@@ -13,10 +21,7 @@ export default class Cards {
         const cardGLTF = await FourJS.LoadAsset(cardURL);
             
         const cardObject = cardGLTF.scene;
-        cardObject.setRotationFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(270))
-
-        //cardObject.position.x = this.cardCount * 0.5;
-        //cardObject.position.z = this.cardCount * 0.02;
+        const cardState = new CardState({id: crypto.randomUUID()})
         
         cardObject.userData = {
             tag: "card",
@@ -24,10 +29,10 @@ export default class Cards {
             backface: cardObject.children[0].children[1]
         }
 
-        FourJS.behaviourManager.add(new Card(cardObject));
+        FourJS.behaviourManager.add(new Card(cardObject, cardState));
 
-        this.cards.push(cardObject);
-        this.cardCount++;
+        this.cardObjects.set(cardState.id, cardObject);
+        this.cardStates.set(cardState.id, cardState);
 
         return cardObject;
     }
